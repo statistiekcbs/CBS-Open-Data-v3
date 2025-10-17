@@ -10,6 +10,7 @@ jaar opgehaald en weergegeven in een grafiek.
 
 import pandas as pd
 import cbsodata
+import matplotlib.pyplot as plt
 
 # Download de codelijst over belastingen en zoek op "Toerist"
 metadata = pd.DataFrame(cbsodata.get_meta('84120NED', 'BelastingenEnWettelijkePremies'))
@@ -25,6 +26,9 @@ data = data[data['Perioden'].str.match("^\d{4}$")]
 p = data.plot(x = 'Perioden',
               y = 'OntvangenBelastingenEnWettPremies_1',legend = False)
 p.set_title('Opbrengst toeristenbelasting per jaar')
-p.set_ylim([0,250])
+p.set_ylim([0,350])
 p.set_xlabel("")
 p.set_ylabel("mln euro")
+
+#Laat grafiek zien
+plt.show()
